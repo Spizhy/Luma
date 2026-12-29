@@ -65,3 +65,39 @@ function update(){
 }
 motion.onclick=()=>{paused=!paused;update()};
 update();
+
+const film=document.querySelector('#film');
+const watch=document.querySelector('.watch');
+const video=film.querySelector('video');
+const errorMessage=film.querySelector('.film-error');
+let closing=false;
+if(typeof film.showModal==='function'){
+ watch.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  film.showModal();
+  cancelAnimationFrame(frame);
+  document.body.classList.add('paused');
+  film.getBoundingClientRect();
+  film.classList.add('visible');
+  errorMessage.hidden=true;
+  if(!video.src||video.error)video.src=watch.href;
+  video.play().catch(()=>{ /* Native controls remain available if playback needs a second gesture. */ });
+ });
+ video.addEventListener('error',()=>{errorMessage.hidden=false});
+ const closeFilm=async()=>{
+  if(closing||!film.open)return;
+  closing=true;
+  video.pause();
+  film.classList.remove('visible');
+  const shell=film.querySelector('.film-shell');
+  await Promise.allSettled(shell.getAnimations().map(anim=>anim.finished));
+  film.close();
+  if(video.readyState)video.currentTime=0;
+  closing=false;
+  update();
+ };
+ film.querySelector('button').onclick=closeFilm;
+ film.oncancel=event=>{event.preventDefault();closeFilm()};
+ film.onclick=event=>{if(event.target===film)closeFilm()};
+}

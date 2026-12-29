@@ -17,8 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://spizhy.github.io/Luma/luma.jpg">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="style.css">
-<script src="demo.js" defer></script>
+<link rel="stylesheet" href="style.css?v=film1">
+<script src="demo.js?v=film1" defer></script>
 </head>
 <body>
 <header>
@@ -46,10 +46,24 @@
  <section class="intro">
   <h1>Luma</h1>
   <p>Следите за работой Codex, Claude Code и Antigravity<br class="wide"> и управляйте музыкой в одной капсуле.</p>
-  <a class="download" href="https://github.com/Spizhy/Luma/releases/download/v1.4.4/Luma-Setup-1.4.4.exe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3.7 10.5 2.5V11H2Zm10-1.4L22 1v10H12ZM2 12.5h8.5v8.7L2 20zm10 0h10V23l-10-1.5Z"/></svg>Скачать для Windows<svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <div class="actions"><a class="download" href="https://github.com/Spizhy/Luma/releases/download/v1.4.4/Luma-Setup-1.4.4.exe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3.7 10.5 2.5V11H2Zm10-1.4L22 1v10H12ZM2 12.5h8.5v8.7L2 20zm10 0h10V23l-10-1.5Z"/></svg>Скачать для Windows<svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+   <a class="watch" href="luma-demo.mp4" aria-haspopup="dialog" aria-controls="film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.7a1.5 1.5 0 0 1 2.3-1.3l12 7.3a1.5 1.5 0 0 1 0 2.6l-12 7.3A1.5 1.5 0 0 1 6 19.3Z"/></svg>Смотреть демо</a>
+  </div>
   <div class="meta">Windows 10 / 11 x64 <span>·</span> <a href="https://github.com/Spizhy/Luma/releases/tag/v1.4.4">v1.4.4</a></div>
  </section>
 </main>
 <footer><a href="https://github.com/Spizhy/Luma/releases/tag/v1.4.4">Установщик без подписи · SHA-256 ↗</a>
 <button id="motion" aria-label="Остановить анимацию"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></footer>
+<dialog id="film" aria-labelledby="film-title">
+ <div class="film-shell">
+  <div class="film-head">
+   <img src="logo.svg" width="26" alt="">
+   <strong id="film-title">Luma</strong><span>Демо · 0:54</span>
+   <button autofocus aria-label="Закрыть демо"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <video controls playsinline preload="none" poster="luma.jpg" aria-label="Установка Luma, работа с ИИ и управление музыкой"></video>
+  <div class="film-error" role="alert" hidden>Не удалось загрузить видео. <a href="luma-demo.mp4">Открыть MP4 ↗</a></div>
+ </div>
+</dialog>
 </body></html>
+

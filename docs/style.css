@@ -58,3 +58,31 @@ footer a,.meta a{text-decoration:underline;text-underline-offset:4px;text-decora
 @media(max-height:780px) and (min-width:681px){.stage{height:26svh}.pair{font-size:17px}h1{font-size:68px;margin:14px auto 10px}.download{height:54px;margin:20px auto 10px}p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}}
 
+.actions{display:flex;justify-content:center;gap:14px;margin:clamp(21px,3.8svh,48px) auto 15px}
+.actions .download{margin:0}
+.watch{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 27px;background:#111;border:1px solid #414141;border-radius:42px;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.watch:hover{background:#202020;opacity:1;transform:translateY(-3px)}
+.actions a:active{transform:scale(.97)}
+html:has(#film[open]){overflow:hidden}
+#film{width:min(1120px,94vw,calc((100dvh - 100px)*16/9));max-width:none;max-height:96dvh;padding:0;border:0;border-radius:26px;background:transparent;color:#fff;overflow:visible}
+#film::backdrop{background:rgb(0 0 0 / 82%);backdrop-filter:blur(12px);opacity:0;transition:opacity .26s}
+#film.visible::backdrop{opacity:1}
+.film-shell{border-radius:26px;border:1px solid #383838;background:#0e0e0e;overflow:hidden;box-shadow:0 32px 100px #000b;transition:transform .24s ease,opacity .2s;opacity:0;transform:translateY(20px) scale(.93)}
+.visible .film-shell{transform:none;opacity:1;transition:transform .52s cubic-bezier(.19,1.08,.24,1),opacity .26s}
+.film-head{display:flex;height:64px;align-items:center;gap:10px;padding:0 12px 0 22px}
+.film-head strong{font-size:19px;letter-spacing:-.05em}
+.film-head span{font-size:13px;color:#aaa;margin-left:4px}
+.film-head button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#1b1b1b}
+.film-head button:hover{background:#333;transform:rotate(90deg)}
+.film-head button:focus-visible{outline-offset:1px}
+#film video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain;outline-offset:-4px}
+.film-error{padding:18px;text-align:center}
+.film-error a{text-decoration:underline}
+@media(max-width:600px){
+ .actions{flex-direction:column;align-items:center;gap:10px}
+ .actions .download,.watch{width:min(100%,302px);font-size:16px;height:54px}
+ .film-head{height:56px;padding:0 8px 0 14px}
+ .film-shell{border-radius:18px}
+}
+@media(max-height:780px){.actions{margin:18px auto 10px}}
+@media(prefers-reduced-motion:reduce){#film::backdrop{transition:none}}
