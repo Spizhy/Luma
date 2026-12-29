@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Установка Luma" Width="760" Height="532" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent" Foreground="White" FontFamily="Segoe UI" FontSize="14">
+<Window.Resources>
+ <Style TargetType="Button">
+  <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="Transparent"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="surface" Background="{TemplateBinding Background}" CornerRadius="25" Padding="{TemplateBinding Padding}">
+    <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Opacity" Value=".77"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="surface" Property="Opacity" Value=".55"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+</Window.Resources>
+<Border CornerRadius="26" Background="#090909" BorderBrush="#343434" BorderThickness="1">
+<Grid>
+ <Grid Name="Bar" Height="54" VerticalAlignment="Top" Background="Transparent">
+  <StackPanel Orientation="Horizontal" Margin="24,0" VerticalAlignment="Center">
+   <Grid Width="19" Height="19"><Ellipse Stroke="White"/><Ellipse Fill="White" Width="6" Height="6" HorizontalAlignment="Right" VerticalAlignment="Top"/></Grid>
+   <TextBlock Text="Luma" Margin="10,0" FontWeight="SemiBold"/>
+   <TextBlock Name="Version" Foreground="#969696"/>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,13,0">
+   <Button Name="Min" Width="40" Height="36" AutomationProperties.Name="Свернуть"><Path Stroke="#DDD" Data="M0 5H12"/></Button>
+   <Button Name="Close" Width="40" Height="36" AutomationProperties.Name="Закрыть"><Path Stroke="#DDD" Data="M0 0L11 11M11 0L0 11"/></Button>
+  </StackPanel>
+ </Grid>
+ <Grid Name="Art" Height="218" Margin="1,54,1,0" VerticalAlignment="Top" ClipToBounds="True">
+  <Grid.OpacityMask><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="Transparent" Offset="0"/><GradientStop Color="White" Offset=".2"/><GradientStop Color="White" Offset=".8"/><GradientStop Color="Transparent" Offset="1"/></LinearGradientBrush></Grid.OpacityMask>
+ </Grid>
+ <Border Width="176" Height="66" CornerRadius="33" Background="#030303" BorderBrush="#555" BorderThickness="1" VerticalAlignment="Top" Margin="0,130,0,0">
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+   <Grid Width="30" Height="30" Margin="0,2,13,0"><Ellipse Stroke="White" StrokeThickness="1.5"/><Ellipse Name="Star" Width="9" Height="9" Fill="White" VerticalAlignment="Top" HorizontalAlignment="Right"><Ellipse.Effect><DropShadowEffect Color="White" BlurRadius="12" ShadowDepth="0"/></Ellipse.Effect></Ellipse>
+    <Path Name="Tick" Data="M8 15 L13 20 L22 10" Stroke="White" StrokeThickness="2" StrokeLineJoin="Round" StrokeDashArray="12 12" StrokeDashOffset="12"/>
+   </Grid>
+   <TextBlock Text="Luma" FontSize="27" FontWeight="SemiBold"/>
+  </StackPanel>
+ </Border>
+ <StackPanel VerticalAlignment="Top" Margin="0,259,0,0" HorizontalAlignment="Center">
+  <TextBlock Name="TitleText" Text="Установка Luma" FontWeight="SemiBold" FontSize="34" HorizontalAlignment="Center"/>
+  <TextBlock Name="Info" Text="Активность ИИ и музыка в одной капсуле" Foreground="#B8B8B8" FontSize="16" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+ </StackPanel>
+ <Grid Margin="42,0,42,38" Height="110" VerticalAlignment="Bottom">
+  <Button Name="Folder" Height="44" VerticalAlignment="Top" Background="#181818" AutomationProperties.Name="Выбрать папку">
+   <Grid Width="634"><Path Data="M0 2H7L10 5H18V16H0Z" Stroke="#ccc" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+   <TextBlock Name="Location" Margin="32,0,115,0" TextTrimming="CharacterEllipsis" Foreground="#DDD"/>
+   <TextBlock Name="Change" Text="Изменить" HorizontalAlignment="Right" FontWeight="SemiBold"/></Grid>
+  </Button>
+  <TextBlock Name="Space" VerticalAlignment="Bottom" Margin="3,0,0,15" Foreground="#AAA"/>
+  <Grid Width="216" Height="48" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+   <Border Name="Track" Background="#303030" CornerRadius="5" Height="8" Visibility="Hidden">
+    <Border Name="Fill" Background="White" HorizontalAlignment="Left" Width="0" CornerRadius="5"/>
+   </Border>
+   <Button Name="Install" Background="White" Foreground="Black" FontWeight="SemiBold" FontSize="15" IsDefault="True">
+    <Button.RenderTransform><ScaleTransform CenterY="24"/></Button.RenderTransform>
+    <TextBlock Name="Action" Text="Установить Luma    →"/>
+   </Button>
+  </Grid>
+ </Grid>
+</Grid>
+</Border>
+</Window>

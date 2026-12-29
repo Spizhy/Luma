@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'"><title>Luma</title><link rel="stylesheet" href="welcome.css"></head>
+<body>
+<header><i class="mark"></i>Luma</header>
+<main id="tour">
+ <section id="stage" aria-label="Демонстрация возможностей">
+  <canvas aria-hidden="true"></canvas>
+  <div id="pair" data-mode="0" aria-hidden="true">
+   <div id="pill">
+    <div class="scene intro"><i class="mark"></i>Luma</div>
+    <div class="scene action"><i class="ring"></i><span id="operation">Читаю проект</span><small>00:04</small></div>
+    <div class="scene answer"><b>✓　Готово</b><small>Последний ответ</small><span>Тёмная тема добавлена.<br>Все проверки прошли.</span></div>
+    <div class="scene audio"><span class="services"><img src="spotify.svg" alt="Spotify"><img src="../dist/yandex-music.svg" alt="Яндекс Музыка"><img src="soundcloud.svg" alt="SoundCloud"></span><div><b>Midnight Signal</b><small>Luma Radio</small></div><div class="wave"><i></i><i></i><i></i><i></i></div><div class="line"></div><strong aria-hidden="true"><span>‹</span><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg><span>›</span></strong></div>
+   </div>
+   <div id="satellite"><span class="services"><img src="spotify.svg" alt="Spotify"><img src="../dist/yandex-music.svg" alt="Яндекс Музыка"><img src="soundcloud.svg" alt="SoundCloud"></span></div>
+  </div>
+ </section>
+ <div id="copy"><h1></h1><p></p></div>
+ <footer><button id="skip">К настройкам</button><div id="steps"><button id="pause" aria-label="Приостановить обзор"><svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg><svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg></button></div><button class="primary" id="next">Далее　→</button></footer>
+</main>
+<main id="settings" hidden>
+ <div id="preview" aria-hidden="true"><div id="mini"><i></i>Luma</div></div><h1>Настройте Luma</h1><p>С каким помощником вы работаете?</p>
+ <nav><i class="selection"></i><button id="codex">Codex</button><button id="claude">Claude Code</button><button id="antigravity">Antigravity</button></nav>
+ <p id="hint"></p>
+ <label>Положение капсулы<select id="position"><option value="top">Сверху по центру</option><option value="top-left">Слева сверху</option><option value="top-right">Справа сверху</option><option value="bottom">Снизу по центру</option><option value="bottom-left">Слева снизу</option><option value="bottom-right">Справа снизу</option></select></label>
+ <label>Раскрывать при наведении<input type="checkbox" id="hover"></label>
+ <label>Звук уведомлений<input type="checkbox" id="sound"></label>
+ <label>Запускать вместе с Windows<input type="checkbox" id="autostart"></label>
+ <div role="alert" id="error"></div>
+ <footer><button id="back">←　Обзор</button><button id="save" class="primary" disabled>Запустить Luma　→</button></footer>
+</main>
+<script src="welcome.js"></script></body></html>
+
+
+

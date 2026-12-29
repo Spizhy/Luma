@@ -1,0 +1,12 @@
+const {_electron}=require('playwright');const fs=require('node:fs/promises');const os=require('node:os');const path=require('node:path');const {execFile}=require('node:child_process');const assert=require('node:assert/strict');
+(async()=>{const temp=await fs.mkdtemp(path.join(os.tmpdir(),'island-perf-'));const env={...process.env,CODEX_ISLAND_SESSIONS:temp};delete env.ELECTRON_RUN_AS_NODE;
+ const app=await _electron.launch({executablePath:path.resolve('node_modules/electron/dist/electron.exe'),args:[process.cwd()],env});
+ try{const page=await app.firstWindow();await page.waitForTimeout(5000);
+ const native=await app.evaluate(({app,BrowserWindow})=>({pids:app.getAppMetrics().map(m=>m.pid),handle:BrowserWindow.getAllWindows()[0].getNativeWindowHandle().readBigUInt64LE().toString()}));
+ const script=`$ids=@(${native.pids.join(',')});$before=@{};Get-Process -Id $ids | ForEach-Object {$before[$_.Id]=$_.CPU};Start-Sleep -Seconds 6;$used=0;Get-Process -Id $ids | ForEach-Object {$used += $_.CPU-$before[$_.Id]};Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class Probe{[DllImport("user32.dll", EntryPoint="GetWindowLongPtrW")]public static extern IntPtr Get(IntPtr h,int i);}';$style=[Probe]::Get([IntPtr]${native.handle},-20).ToInt64();[pscustomobject]@{cpuOneCorePercent=$used/6*100;cpuMachinePercent=$used/6*100/[Environment]::ProcessorCount;toolWindow=($style -band 0x80)-ne 0;appWindow=($style -band 0x40000)-ne 0}|ConvertTo-Json -Compress`;
+ const output=await new Promise((resolve,reject)=>execFile('powershell.exe',['-NoProfile','-NonInteractive','-Command',script],{windowsHide:true},(e,out)=>e?reject(e):resolve(out)));
+ const report=JSON.parse(output);assert.equal(report.toolWindow,true);assert.equal(report.appWindow,false);
+ const frames=await page.evaluate(async()=>{document.querySelector('.summary').click();const times=[];let last=performance.now();return await new Promise(resolve=>{function tick(t){times.push(t-last);last=t;if(times.length<90)requestAnimationFrame(tick);else resolve({averageMs:times.slice(1).reduce((a,b)=>a+b,0)/89,maxMs:Math.max(...times.slice(1))});}requestAnimationFrame(tick);});});
+ console.log(JSON.stringify({idle:report,animationFrames:frames},null,2));await fs.writeFile('artifacts/performance.json',JSON.stringify({idle:report,animationFrames:frames},null,2));
+ }finally{await app.close();await fs.rm(temp,{recursive:true,force:true});}
+})().catch(e=>{console.error(e);process.exitCode=1;});

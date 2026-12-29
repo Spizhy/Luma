@@ -1,0 +1,26 @@
+  integration.start(message=>{
+    if(typeof message.id!=='string'||!message.id)return;
+    const file=message.id;
+    const at=Date.now();
+    const previous=state.sessions.get(file);
+    const apply=event=>state.apply(file,{at,...event});
+    if(!previous)apply({type:'meta',id:file,project:String(message.project||'Codex').slice(0,100)});
+    const name=message.event;
+    if(name==='UserPromptSubmit'||(name==='PreInvocation'&&previous?.status!=='working')||(name==='PreToolUse'&&previous?.status!=='working'))apply({type:'start'});
+    if(name==='PreToolUse'||name==='PostToolUse'){
+      const label=String(message.tool||'Инструмент').slice(0,100);
+      const kind=/read|view/i.test(label)?'read':/edit|write|replace/i.test(label)?'write':/search|grep|find/i.test(label)?'search':'command';
+      const steps=state.sessions.get(file).steps;
+      const current=steps.find(step=>!step.done&&step.label===label);
+      if(name==='PreToolUse')apply({type:'step',id:require('node:crypto').randomUUID(),kind,label,done:false});
+      else if(current){current.failed=!!message.failed;apply({type:'result',id:current.id});}
+    }
+    const status={PermissionRequest:'approval',Stop:'done',StopFailure:'error'}[name];
+    if(status){
+      const answer=typeof message.answer==='string'?message.answer.slice(0,24000):'';
+      const label=status==='approval'?'Требуется подтверждение':status==='error'?'Ошибка агента':'Готово';
+      const notice=apply({type:status,answer,label});
+      if(notice&&Notification.isSupported())new Notification({title:'Codex · '+label,body:notice.project,silent:!settings.sound,icon}).show();
+    }
+    publish();
+  });
